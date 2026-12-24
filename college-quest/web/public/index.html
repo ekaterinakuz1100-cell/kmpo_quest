@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2A344F">
+  <title>Колледж Президентской академии — День открытых дверей</title>
+  <style>
+    :root { --navy: #1c253c; --blue: #324a6c; --gold: #bda674; --cream: #f7f3ea; --crimson: #a31d3e; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #fff;
+      font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(189, 166, 116, .26), transparent 34%),
+        radial-gradient(circle at 10% 90%, rgba(163, 29, 62, .32), transparent 42%),
+        linear-gradient(135deg, #182033 0%, #222c47 44%, #324a6c 100%);
+      overflow: hidden;
+    }
+    .grid {
+      position: fixed; inset: 0; pointer-events: none; opacity: .35;
+      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 70px 70px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 78%);
+      mask-image: radial-gradient(ellipse at center, #000 10%, transparent 78%);
+    }
+    .glow {
+      position: fixed; width: 430px; height: 430px; border-radius: 50%; filter: blur(110px); opacity: .4; pointer-events: none;
+    }
+    .glow--one { background: #a31d3e; left: -180px; bottom: -190px; }
+    .glow--two { background: #bda674; right: -130px; top: -170px; }
+    main {
+      position: relative; z-index: 1; width: min(760px, 100%); text-align: center;
+      animation: rise .7s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .mark {
+      width: 84px; height: 84px; margin: 0 auto 26px; display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; border: 2px solid rgba(189,166,116,.7); background: rgba(255,255,255,.06);
+      box-shadow: 0 14px 40px rgba(0,0,0,.22);
+    }
+    .mark svg { width: 48px; height: 48px; }
+    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1 {
+      margin: 18px auto 0; max-width: 680px; color: #fbf8f2;
+      font-family: "Arial Narrow", "Segoe UI", sans-serif; font-weight: 800;
+      font-size: clamp(34px, 6vw, 62px); line-height: 1.02; letter-spacing: .015em; text-transform: uppercase;
+    }
+    h1 span { color: var(--gold); }
+    .status { margin: 26px 0 0; color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.6; }
+    .loader { width: 30px; height: 30px; margin: 24px auto 0; border-radius: 50%; border: 3px solid rgba(255,255,255,.15); border-top-color: var(--gold); animation: spin .8s linear infinite; }
+    .error { display: none; margin-top: 24px; padding: 20px 22px; border-radius: 20px; border: 1px solid rgba(189,166,116,.35); background: rgba(20,25,40,.55); text-align: left; }
+    .error b { display: block; color: #fff; font-size: 16px; margin-bottom: 6px; }
+    .error p { margin: 0; color: rgba(255,255,255,.66); font-size: 14px; line-height: 1.65; }
+    .error code { display: inline-block; margin-top: 8px; padding: 5px 9px; border-radius: 7px; background: rgba(255,255,255,.1); color: var(--gold); font-family: Consolas, monospace; font-size: 13px; }
+    button { margin-top: 16px; padding: 11px 20px; border: 0; border-radius: 999px; background: var(--gold); color: #271f29; font: inherit; font-weight: 700; cursor: pointer; transition: transform .2s, filter .2s; }
+    button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    footer { position: fixed; left: 0; right: 0; bottom: 22px; z-index: 1; text-align: center; color: rgba(255,255,255,.36); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+    @media (max-width: 520px) { body { padding: 18px; } .mark { width: 68px; height: 68px; margin-bottom: 20px; } .mark svg { width: 38px; height: 38px; } .error { padding: 16px; } footer { font-size: 9px; letter-spacing: .1em; } }
+  </style>
+</head>
+<body>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow glow--one" aria-hidden="true"></div>
+  <div class="glow glow--two" aria-hidden="true"></div>
+
+  <main>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M24 5 40 12v11c0 10-6.8 17-16 20C14.8 40 8 33 8 23V12L24 5Z" stroke="#BDA674" stroke-width="1.8"/>
+        <path d="M15 19h18M15 25h18M15 31h11" stroke="#FBF8F2" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M24 5v38" stroke="#BDA674" stroke-width=".8" opacity=".45"/>
+      </svg>
+    </div>
+    <div class="eyebrow">День открытых дверей</div>
+    <h1>Колледж Президентской <span>академии</span></h1>
+    <p class="status" id="status">Открываем приложение…</p>
+    <div class="loader" id="loader" aria-hidden="true"></div>
+
+    <div class="error" id="error" role="alert">
+      <b>Приложение не запущено</b>
+      <p>Откройте папку проекта и дважды щёлкните по файлу <code>start-college-quest.cmd</code> — он запустит базу данных и сайт, а затем откроет приложение в браузере.</p>
+      <button type="button" id="retry">Попробовать снова</button>
+    </div>
+  </main>
+
+  <footer>Колледж Президентской академии · День открытых дверей</footer>
+
+  <script>
+    (function () {
+      var isFile = window.location.protocol === 'file:';
+      var base = isFile ? 'http://localhost:3000' : window.location.origin;
+      var status = document.getElementById('status');
+      var loader = document.getElementById('loader');
+      var error = document.getElementById('error');
+      var retry = document.getElementById('retry');
+      var redirected = false;
+
+      function showError() {
+        if (redirected) return;
+        status.textContent = 'Пока не удалось подключиться';
+        loader.style.display = 'none';
+        error.style.display = 'block';
+      }
+
+      function connect() {
+        error.style.display = 'none';
+        loader.style.display = 'block';
+        status.textContent = 'Открываем приложение…';
+        var request = isFile
+          ? fetch(base + '/api/health', { mode: 'no-cors', cache: 'no-store' })
+          : fetch(base + '/api/health', { cache: 'no-store' }).then(function (response) {
+              if (!response.ok) throw new Error('not ready');
+              return response;
+            });
+        request.then(function () {
+          setTimeout(function () {
+            redirected = true;
+            status.textContent = 'Готово — переходим…';
+            window.location.replace(base + '/');
+          }, 350);
+        }).catch(function () {
+          showError();
+        });
+      }
+
+      retry.addEventListener('click', connect);
+      connect();
+    })();
+  </script>
+</body>
+</html>

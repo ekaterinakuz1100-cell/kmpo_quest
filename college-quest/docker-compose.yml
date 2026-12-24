@@ -1,0 +1,24 @@
+# Необязательный локальный PostgreSQL для быстрого старта.
+# Использование: docker compose up -d db
+# Параметры совпадают с примером DATABASE_URL в .env.example.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: college-quest-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: college_quest
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - college_quest_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d college_quest"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  college_quest_pgdata:
